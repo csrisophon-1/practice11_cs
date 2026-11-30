@@ -1,5 +1,5 @@
 Practice 12: Enhancing My Deployment with Environment Variables
-Name: [Your Name]
+Name: Chaiyalerk Srisophon
 
 Platform Used
 Render (free tier web service), the same service I deployed in Practice 11
