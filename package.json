@@ -1,0 +1,16 @@
+{
+  "name": "practice11_cs",
+  "version": "1.0.0",
+  "description": "Express API from Practices 9 and 10, deployed to Render",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
