@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice 12 | Environment Variables</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+    main { width: 100%; max-width: 640px; }
+    h1 { margin: 0 0 4px; font-size: 1.8rem; }
+    .status { color: #4ade80; font-weight: 600; margin-bottom: 24px; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h2 { margin-top: 0; font-size: 1.1rem; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 4px; color: #93c5fd; }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font: inherit;
+    }
+    button {
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font: inherit;
+    }
+    button:hover { background: #2563eb; }
+    pre {
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      min-height: 2.5em;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Practice 12: Environment Variables</h1>
+    <p class="status">&#9679; Server is live</p>
+
+    <section class="card">
+      <h2>GET <code>/api/message</code></h2>
+      <p>The message below comes from the <code>GREETING</code> environment variable.</p>
+      <button id="getBtn">Send GET request</button>
+      <pre id="getOut"></pre>
+    </section>
+
+    <section class="card">
+      <h2>POST <code>/api/notes</code></h2>
+      <input id="name" placeholder="Name">
+      <textarea id="note" rows="2" placeholder="Note"></textarea>
+      <button id="postBtn">Send POST request</button>
+      <pre id="postOut"></pre>
+    </section>
+  </main>
+
+  <script>
+    const show = (el, status, data) => {
+      el.textContent = `Status: ${status}\n${JSON.stringify(data, null, 2)}`;
+    };
+
+    document.getElementById('getBtn').addEventListener('click', async () => {
+      const res = await fetch('/api/message');
+      show(document.getElementById('getOut'), res.status, await res.json());
+    });
+
+    document.getElementById('postBtn').addEventListener('click', async () => {
+      const res = await fetch('/api/notes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('name').value.trim(),
+          note: document.getElementById('note').value.trim()
+        })
+      });
+      show(document.getElementById('postOut'), res.status, await res.json());
+    });
+  </script>
+</body>
+</html>
