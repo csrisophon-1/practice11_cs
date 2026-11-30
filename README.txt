@@ -5,7 +5,7 @@ Platform Used
 Render (free tier web service), the same service I deployed in Practice 11
 
 Live URL
-https://[your-service-name].onrender.com/api/message
+https://practice11-cs.onrender.com/
 
 How I Modified My Code
 In server.js I added this line near the top:
